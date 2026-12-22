@@ -1,0 +1,210 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QC Tubing Tools - Practical Pipe Weight and Strip/Coil Calculation Tools for Quality Control.">
+  <title>QC Tubing Tools | Pipe Weight & Strip/Coil Calculation Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">QC</div>
+    <div>
+      <p class="eyebrow">PRACTICAL TOOLS FOR QUALITY CONTROL</p>
+      <h1>QC TUBING TOOLS</h1>
+      <p class="subtitle">Pipe Weight &amp; Strip/Coil Calculation Tools</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Jenis kalkulator">
+      <button class="tab active" data-panel="pipe-panel" type="button">Pipe Weight</button>
+      <button class="tab" data-panel="coil-panel" type="button">Strip / Coil</button>
+    </nav>
+
+    <section id="pipe-panel" class="panel active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CALCULATION 01</p>
+          <h2>Pipe Weight</h2>
+        </div>
+        <span class="unit-tag">Output: kg / ton</span>
+      </div>
+
+      <div class="form-grid">
+        <label>Bentuk pipa
+          <select id="pipe-shape">
+            <option value="round">Bulat</option>
+            <option value="square">Kotak</option>
+            <option value="oval">Oval</option>
+          </select>
+        </label>
+
+        <label>Material
+          <select id="pipe-material">
+            <option value="cs">Carbon Steel (CR/HR)</option>
+            <option value="sus">Stainless Steel SUS 409L</option>
+          </select>
+        </label>
+
+        <label id="d1-wrap">D1 / Diameter (mm)
+          <input id="d1" type="number" min="0" step="any" placeholder="Contoh: 48.6">
+        </label>
+
+        <label id="d2-wrap" class="hidden">D2 (mm)
+          <input id="d2" type="number" min="0" step="any" placeholder="Dimensi kedua">
+        </label>
+
+        <label id="oval-diameter-wrap" class="hidden">Diameter Bulat Acuan (mm)
+          <input id="oval-diameter" type="number" min="0" step="any" placeholder="Diameter sebelum dibentuk">
+        </label>
+
+        <label>Tebal / T (mm)
+          <input id="pipe-thickness" type="number" min="0" step="any" placeholder="Contoh: 2.2">
+        </label>
+
+        <label>Panjang / L (mm)
+          <input id="pipe-length" type="number" min="0" step="any" placeholder="Contoh: 6040">
+        </label>
+
+        <label>Jumlah / J (pcs)
+          <input id="pipe-qty" type="number" min="1" step="1" value="1">
+        </label>
+      </div>
+
+      <p class="hint" id="pipe-hint">
+        Panjang dimasukkan dalam mm agar sama dengan contoh pembanding Excel.
+      </p>
+
+      <div class="actions">
+        <button class="primary" id="pipe-calc" type="button">Hitung Berat</button>
+        <button class="secondary" id="pipe-reset" type="button">Reset</button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="result-label">BERAT TOTAL</p>
+        <div class="result-number" id="pipe-kg">— <small>kg</small></div>
+        <p class="result-ton" id="pipe-ton">— ton</p>
+        <div class="copy-row">
+          <button class="secondary copy-btn" data-copy="pipe-result" type="button">Copy Hasil</button>
+          <button class="secondary copy-btn" data-copy="pipe-detail" type="button">Copy Detail</button>
+        </div>
+        <p class="status" id="pipe-status"></p>
+      </div>
+    </section>
+
+    <section id="coil-panel" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CALCULATION 02</p>
+          <h2>Strip / Coil</h2>
+        </div>
+        <span class="unit-tag">Output: kg / meter</span>
+      </div>
+
+      <label class="material-select">Material
+        <select id="coil-material">
+          <option value="cs">Carbon Steel — faktor 0.00785</option>
+          <option value="sus">SUS 409L — faktor 0.00770</option>
+        </select>
+      </label>
+
+      <div class="subtabs">
+        <button class="subtab active" data-mode="length" type="button">Cari Panjang</button>
+        <button class="subtab" data-mode="weight" type="button">Cari Berat</button>
+      </div>
+
+      <div class="form-grid">
+        <label>Tebal (mm)
+          <input id="coil-thickness" type="number" min="0" step="any" placeholder="Contoh: 1.2">
+        </label>
+
+        <label>Lebar (mm)
+          <input id="coil-width" type="number" min="0" step="any" placeholder="Contoh: 100">
+        </label>
+
+        <label id="coil-known-wrap">Berat diketahui (kg)
+          <input id="coil-known-weight" type="number" min="0" step="any" placeholder="Masukkan berat">
+        </label>
+
+        <label id="coil-length-wrap" class="hidden">Panjang diketahui (m)
+          <input id="coil-known-length" type="number" min="0" step="any" placeholder="Masukkan panjang">
+        </label>
+      </div>
+
+      <p class="hint" id="coil-hint">
+        Masukkan tebal, lebar, dan berat untuk mencari panjang.
+      </p>
+
+      <div class="actions">
+        <button class="primary" id="coil-calc" type="button">Hitung</button>
+        <button class="secondary" id="coil-reset" type="button">Reset</button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="result-label" id="coil-result-label">PANJANG MATERIAL</p>
+        <div class="result-number" id="coil-main">— <small>meter</small></div>
+        <p class="result-ton" id="coil-extra">—</p>
+        <div class="copy-row">
+          <button class="secondary copy-btn" data-copy="coil-result" type="button">Copy Hasil</button>
+          <button class="secondary copy-btn" data-copy="coil-detail" type="button">Copy Detail</button>
+        </div>
+        <p class="status" id="coil-status"></p>
+      </div>
+    </section>
+
+    <section class="calculation-reference">
+      <h3>Dasar Perhitungan</h3>
+      <p class="reference-intro">
+        QC Tubing Tools dikembangkan dengan mengadaptasi metode dan rumus
+        perhitungan dari worksheet Excel acuan yang digunakan dalam kegiatan
+        Quality Control (QC).
+      </p>
+
+      <div class="formula-highlight">
+        <h4>Rumus Perhitungan</h4>
+
+        <p><strong>1. Berat Pipa Bulat</strong></p>
+        <p>Carbon Steel: ((D - T) × T × 0.02466 × L × J) / 1000</p>
+        <p>SUS: ((D - T) × T × 0.02491 × L × J) / 1000</p>
+
+        <p><strong>2. Berat Pipa Kotak</strong></p>
+        <p>((2 × (D1 + D2) / 3.14 - T) × T × Faktor × L × J) / 1000</p>
+
+       <p><strong>3. Berat Pipa Oval</strong></p>
+<p>((D - T) × T × Faktor Pipa × L × J) / 1000</p>
+<p><small>Dihitung berdasarkan diameter bulat sebelum pipa dibentuk menjadi oval.</small></p>
+        <p><strong>4. Berat Strip / Coil</strong></p>
+        <p>T × W × L(m) × Faktor</p>
+        <p>Carbon Steel: 0.00785 | SUS: 0.00770</p>
+      </div>
+
+      <div class="formula-notes">
+        <h4>Keterangan Variabel</h4>
+        <p>D = Diameter (mm) | D1 dan D2 = Dimensi sisi (mm)</p>
+        <p>T = Tebal material (mm) | W = Lebar material (mm)</p>
+        <p>L = Panjang (mm untuk pipa, meter untuk coil)</p>
+        <p>J = Jumlah batang | Faktor = Faktor material</p>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <h3>Disclaimer</h3>
+      <p>
+        Hasil perhitungan merupakan estimasi teoritis berdasarkan rumus dan
+        faktor yang digunakan, bukan merupakan berat aktual hasil penimbangan
+        atau sertifikasi material, dan tidak menjadi dasar tunggal untuk
+        keputusan penerimaan material.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    QC TUBING TOOLS <span>•</span> Pipe Weight &amp; Strip/Coil Calculation Tools
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
